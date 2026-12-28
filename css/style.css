@@ -75,6 +75,28 @@ nav a:hover {
 
 
 /*Hero*/
+
+#hero {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("../assets/hero-platzhalter.jpg");
+        
+    background-size: cover;      /* füllt die Fläche ohne Verzerrung aus */
+    background-position: center; /* hält die Bildmitte sichtbar */
+    background-repeat: no-repeat;
+
+    min-height: 50vh;            /* 70 % der Bildschirmhöhe */
+    padding: 4rem 2rem;
+
+    /*Alles mittig ausrichten (horizontal & vertikal) */
+    display: flex;
+    flex-direction: column;      /* Überschrift, Text, Button untereinander */
+    justify-content: center;     /* vertikal zentriert */
+    align-items: center;         /* horizontal zentriert */
+    text-align: center;
+    color: #ffffff;
+}
+
 .gold-btn {
     background-color: #d4af37;
     color: #ffffff;
