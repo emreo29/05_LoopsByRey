@@ -1,0 +1,106 @@
+:root {
+  /* 1. Farben */
+  --color-bg: #faf8f5;        /* Haupt-Hintergrund (warmes Weiß/Creme) */
+  --color-surface: #f0ebe3;   /* Dezente Zweitfarbe (z. B. für Sektionen/Karten) */
+  --color-text: #2a2623;      /* Haupttext (weiches Dunkelbraun/-grau statt Hartschwarz) */
+
+  --color-accent: #C9A84C;    /* Markenfarbe (Buttons, Akzente, Hover) */
+  --color-header-bg: #1A1A1A; /* Hintergrundfarbe für die Kopfzeile (dunkles Braun/Grau) */
+
+
+  /* 2. Schrift */
+  --font-main: "Inter", system-ui, sans-serif;
+
+  /* 3. Feste Grundwerte */
+  --radius: 12px;
+  --max-width: 1100px;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  margin: 0;
+  padding: 0;
+}
+
+
+/*
+Kopfleiste
+*/
+
+header {
+    background-color: var(--color-header-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-accent);
+    font-size: 1.5rem;
+}
+
+.logo-img {
+    width: 5rem;     /* gleiche Breite & Höhe = exaktes Quadrat */
+    height: 5rem;
+    object-fit: cover;  /* schneidet Ränder sauber zu, nichts wird verzerrt */
+    border-radius: 50%; /* rundet das Quadrat zum Kreis ab */
+    display: block;     /* entfernt den kleinen Standard-Abstand unter Bildern */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    text-decoration: none;
+    text-transform: uppercase; /*evtl. entfernen, wenn nicht gewünscht*/
+    letter-spacing: 0.05rem;
+    color: #ffffff;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--color-accent);
+}
+
+
+/*Hero*/
+.gold-btn {
+    background-color: #d4af37;
+    color: #ffffff;
+    border: none;
+    padding: 15px 30px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.gold-btn:hover {
+    background-color: #1a1a1a;
+    color: #d4af37;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+}
+
+#Über-mich {
+    padding: 4rem 2rem;
+    background-color: var(--color-surface);
+    text-align: center;
+    scroll-behavior: smooth;
+}
+
