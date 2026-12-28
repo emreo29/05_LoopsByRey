@@ -16,6 +16,11 @@
   --max-width: 1100px;
 }
 
+
+html { 
+    scroll-behavior: smooth; 
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
@@ -35,7 +40,17 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 1.5rem 2rem;
+
+    /*nav leiste, später ersetzen wenn man nur hochscrollt mit js*/
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
+
+section {
+    scroll-margin-top: 8rem; /* ungefähr die Höhe deines Headers */
+}
+
 
 .logo {
     display: flex;
@@ -85,7 +100,7 @@ nav a:hover {
     background-position: center; /* hält die Bildmitte sichtbar */
     background-repeat: no-repeat;
 
-    min-height: 50vh;            /* 70 % der Bildschirmhöhe */
+    min-height: 50vh;            /* 50 % der Bildschirmhöhe */
     padding: 4rem 2rem;
 
     /*Alles mittig ausrichten (horizontal & vertikal) */
@@ -97,32 +112,297 @@ nav a:hover {
     color: #ffffff;
 }
 
+#hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
 .gold-btn {
     background-color: #d4af37;
     color: #ffffff;
-    border: none;
     padding: 15px 30px;
     font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-top: 20px;
-    cursor: pointer;
     transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     position: relative;
     overflow: hidden;
+    text-decoration: none;
+    display: inline-block;
 }
 
 .gold-btn:hover {
-    background-color: #1a1a1a;
+    background-color: var(--color-header-bg);
     color: #d4af37;
     box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
     transform: translateY(-2px);
 }
 
-#Über-mich {
-    padding: 4rem 2rem;
-    background-color: var(--color-surface);
-    text-align: center;
-    scroll-behavior: smooth;
+
+/* Wiederverwendbarer Inhalts-Container für alle Sektionen */
+.container {
+    max-width: var(--max-width); /* oder 960px für noch mehr Rand */
+    margin: 0 auto;
 }
 
+
+/* Über mich Sektion */
+#ueber-mich {
+    padding: 5rem 2rem;          /* oben/unten Luft + seitlicher Mindestabstand auf kleinen Screens */
+    background-color: var(--color-surface);
+
+    /*flex-direction: row-reverse;*/  /*Bild links, Text rechts */
+
+}
+
+.ueber-mich-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* 33% Bild | 66% Text */
+    align-items: center;
+    gap: 3rem;
+}
+
+.image-container {
+    border-radius: var(--radius);
+    aspect-ratio: 1 / 1;         /* quadratisch*/
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ueber-mich-text {
+    text-align: left;
+}
+
+/* Für Handy / schmale Bildschirme: alles untereinander */
+@media (max-width: 768px) {
+    .ueber-mich-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Wolle Sektion */
+#wolle {
+    padding: 5rem 2rem;
+}
+
+.wolle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.product-card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-img {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-info {
+    padding: 1rem;
+    text-align: center;
+}
+
+
+/* Galerie Sektion */
+#galerie {
+    padding: 5rem 2rem;
+    background-color: var(--color-surface);
+}
+
+.slider-wrapper {
+    position: relative;
+}
+
+.slider-track {
+    display: flex; /*warum?*/
+    gap: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    flex: 0 0 100%; /* 0 = nicht wachsen, 0 = nicht schrumpfen, 100% = exakt so breit wie der sichtbare Bereich */
+    scroll-snap-align: start; /* warum?*/
+    border-radius: var(--radius); /* warum?*/
+    overflow: hidden; /* warum?*/
+    aspect-ratio: 16 / 9; /* warum?*/
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.slider-btn {
+    position: absolute; 
+    top: 50%; 
+    transform: translateY(-50%); /* setzt beide exakt mittig auf halber Bildhöhe */
+
+    z-index: 10;
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(26, 26, 26, 0.75);
+    color: #ffffff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+}
+
+.slider-btn:hover {
+    background-color: var(--color-header-bg);
+    color: var(--color-accent);
+}
+
+.prev {
+    left: 1rem;
+}
+
+.next {
+    right: 1rem;
+}
+
+
+/* Kontakt Sektion */
+#kontakt {
+    padding: 5rem 2rem;
+    background-color: var(--color-bg);
+}
+
+.kontakt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.kontakt-card {
+    background-color: var(--color-surface);
+    padding: 2rem;
+    border-radius: var(--radius);
+}
+
+.kontakt-card h3 {
+    margin-top: 0;
+}
+
+.kontakt-liste {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.kontakt-liste a {
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-accent);
+    transition: color 0.3s ease;
+}
+
+.kontakt-liste a:hover {
+    color: var(--color-accent);
+}
+
+.kontakt-cta .gold-btn {
+    margin-top: 1rem;
+}
+
+/* Footer */
+footer {
+    background-color: var(--color-header-bg);
+    color: #d6d2cd;
+    padding: 4rem 2rem 1.5rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo {
+    color: var(--color-accent);
+    font-size: 1.5rem;
+    margin: 0 0 0.75rem;
+}
+
+.footer-links h4 {
+    color: #ffffff;
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.footer-links a {
+    color: #d6d2cd;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--color-accent);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+    color: #9e9891;
+}
+
+/* Handy-Ansicht für Kontakt & Footer */
+@media (max-width: 768px) {
+    .kontakt-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}

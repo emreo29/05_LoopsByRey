@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LoopsByRey</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script> <!-- defer sorgt dafür, dass JS erst läuft, wenn das HTML fertig geladen ist-->
 </head>
 <body>
     <header>
@@ -15,40 +16,218 @@
         <nav>
         <ul>
             <li><a href="#hero">Home</a></li>
-            <li><a href="#Über-mich">Über mich</a></li>
-            <li><a href="#Wolle">Wolle</a></li>
-            <li><a href="#Galerie">Galerie</a></li>
-            <li><a href="#Kontakt">Kontakt</a></li>
+            <li><a href="#ueber-mich">Über mich</a></li>
+            <li><a href="#wolle">Wolle</a></li>
+            <li><a href="#galerie">Galerie</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
         </ul>
     </nav>
     </header>
 
+    <main>
     <section id="hero">
         <h1>Entdecke die Vielfalt</h1>
         <p>Hier finden Sie eine Vielzahl von ...</p>
-        <button class="gold-btn">Kollektion entdecken</button>
-
+        <a href="#wolle" class="gold-btn">Kollektion entdecken</a>
     </section>
 
 
-    <section id="Über-mich">
-        <h2>Über mich</h2>
-        <p>Ich bin Rey, eine leidenschaftliche ...</p>
+    <section id="ueber-mich">
+        <div class="container ueber-mich-grid">
+        <div class="image-container">
+            <img src="assets/hero-platzhalter.jpg" alt="Über mich Bild">
+        </div>
+
+
+
+        <div class="ueber-mich-text">
+            <h2>Über mich</h2>
+            <p>Ich bin Rey, eine leidenschaftliche ...</p>
+        </div>
+                </div>
     </section>
 
-    <section id="Wolle">
-        <h2>Wolle</h2>
-        <p>Entdecken Sie unsere hochwertigen ...</p>
-    </section>
+<section id="wolle">
+    <div class="container">
+        <h2>Wolle & Sortiment</h2>
+        <p class="section-intro">Eine Auswahl unserer beliebtesten Wolle! Auf Anfrage in vielen Farben.</p>
 
-    <section id="Galerie">
-        <h2>Galerie</h2>
-        <p>Hier finden Sie eine Auswahl meiner ...</p>
-    </section>
+        <div class="wolle-grid">
+            <article class="product-card">
+                <div class="card-img">
+                    <img src="assets/hero-platzhalter.jpg" alt="Alize Baby Wolle">
+                </div>
+                <div class="card-info">
+                    <h3>Alize Baby</h3>
+                    <p>Extra weich für Baby- & Kinderprojekte</p>
+                </div>
+            </article>
 
-    <section id="Kontakt">
-        <h2>Kontakt</h2>
-        <p> Haben Sie Fragen oder möchten Sie ein Angebot erhalten? Kontaktieren Sie mich unter ...</p>
+            <!-- 1. Reihe -->
+              <article class="product-card">
+                <div class="card-img">
+                    <img src="assets/hero-platzhalter.jpg" alt="Alize Baby Wolle">
+                </div>
+                <div class="card-info">
+                    <h3>Alize Baby</h3>
+                    <p>Extra weich für Baby- & Kinderprojekte</p>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="card-img">
+                    <img src="assets/hero-platzhalter.jpg" alt="Alize Baby Wolle">
+                </div>
+                <div class="card-info">
+                    <h3>Alize Baby</h3>
+                    <p>Extra weich für Baby- & Kinderprojekte</p>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="card-img">
+                    <img src="assets/hero-platzhalter.jpg" alt="Alize Baby Wolle">
+                </div>
+                <div class="card-info">
+                    <h3>Alize Baby</h3>
+                    <p>Extra weich für Baby- & Kinderprojekte</p>
+                </div>
+            </article>
+
+            <!-- 2. Reihe -->
+              <article class="product-card">
+                <div class="card-img">
+                    <img src="assets/hero-platzhalter.jpg" alt="Alize Baby Wolle">
+                </div>
+                <div class="card-info">
+                    <h3>Alize Baby</h3>
+                    <p>Extra weich für Baby- & Kinderprojekte</p>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="card-img">
+                    <img src="assets/hero-platzhalter.jpg" alt="Alize Baby Wolle">
+                </div>
+                <div class="card-info">
+                    <h3>Alize Baby</h3>
+                    <p>Extra weich für Baby- & Kinderprojekte</p>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="card-img">
+                    <img src="assets/hero-platzhalter.jpg" alt="Alize Baby Wolle">
+                </div>
+                <div class="card-info">
+                    <h3>Alize Baby</h3>
+                    <p>Extra weich für Baby- & Kinderprojekte</p>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="card-img">
+                    <img src="assets/hero-platzhalter.jpg" alt="Alize Baby Wolle">
+                </div>
+                <div class="card-info">
+                    <h3>Alize Baby</h3>
+                    <p>Extra weich für Baby- & Kinderprojekte</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+    <section id="galerie">
+        <div class="container">
+            <h2>Galerie</h2>
+            <p class="section-intro">Einblicke in gestrickte Projekte und Lieblingsstücke.</p>
+
+            <div class="slider-wrapper">
+            <button type="button" class="slider-btn prev" aria-label="Vorheriges Bild">❮</button>
+
+            <div class="slider-track">
+                <div class="slide">
+                    <img src="assets/hero-platzhalter.jpg" alt="Strickprojekt 1">
+                </div>
+                <div class="slide">
+                    <img src="assets/hero-platzhalter.jpg" alt="Strickprojekt 2">
+                </div>
+                <div class="slide">
+                    <img src="assets/hero-platzhalter.jpg" alt="Strickprojekt 3">
+                </div>
+                <div class="slide">
+                    <img src="assets/hero-platzhalter.jpg" alt="Strickprojekt 4">
+                </div>
+            </div>
+
+            <button type="button" class="slider-btn next" aria-label="Nächstes Bild">❯</button>
+        </div>
+    </div>
+</section>
+
+
+
+    <section id="kontakt">
+        <div class="container">
+            <h2>Kontakt & Anfrage</h2>
+            <p class="section-intro">Du interessierst dich für eine bestimmte Wolle oder ein handgestricktes Stück? Schreib mir einfach unverbindlich!</p>
+
+            <div class="kontakt-grid">
+                <div class="kontakt-card">
+                    <h3>Direkt erreichen</h3>
+                    <ul class="kontakt-liste">
+                        <li><strong>E-Mail:</strong> <a href="mailto:hallo@loopsbyrey.de">hallo@loopsbyrey.de</a></li>
+                        <li><strong>Instagram:</strong> <a href="#">@loopsbyrey</a></li>
+                        <li><strong>Telefon / WhatsApp:</strong> <a href="tel:+491234567890">+49 123 456 7890</a></li>
+                    </ul>
+                </div>
+
+                <div class="kontakt-card kontakt-cta">
+                    <h3>Fragen zu Farben oder Preisen?</h3>
+                    <p>Alle Garne und Anfertigungen sind auf Anfrage in verschiedenen Farben erhältlich. Ich melde mich so schnell wie möglich bei dir.</p>
+                    <a href="mailto:hallo@loopsbyrey.de" class="gold-btn">E-Mail schreiben</a>
+                </div>
+            </div>
+        </div>
     </section>
+    </main>
+
+
+    
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <p class="footer-logo">LoopsByRey</p>
+                <p>Ausgewählte Wolle & liebevolle Strickprojekte.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#ueber-mich">Über mich</a></li>
+                    <li><a href="#wolle">Wolle</a></li>
+                    <li><a href="#galerie">Galerie</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Rechtliches</h4>
+                <ul>
+                    <li><a href="#">Impressum</a></li>
+                    <li><a href="#">Datenschutz</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 LoopsByRey – Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+
 </body>
 </html>

@@ -1,3 +1,6 @@
+Ideen:
+Social Media Kanäle und WhatsApp hinzufügen?
+
 ## Design-Entwürfe (Farben & Schriften)
 
 ### [ ] Option 1: Warm & Gemütlich (Klassisch-Modern)
