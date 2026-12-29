@@ -1,17 +1,17 @@
 :root {
-  /* 1. Farben */
-  --color-bg: #faf8f5;        /* Haupt-Hintergrund (warmes Weiß/Creme) */
-  --color-surface: #f0ebe3;   /* Dezente Zweitfarbe (z. B. für Sektionen/Karten) */
-  --color-text: #2a2623;      /* Haupttext (weiches Dunkelbraun/-grau statt Hartschwarz) */
+  /*1. Farben */
+  --color-bg: #faf8f5;        /* hauptfarbe (warmes weiß/Creme)*/
+  --color-surface: #f0ebe3;   /* zweitfarbe*/
+  --color-text: #2a2623;      /* haupttext (statt pures schwarz) */
 
-  --color-accent: #C9A84C;    /* Markenfarbe (Buttons, Akzente, Hover) */
-  --color-header-bg: #1A1A1A; /* Hintergrundfarbe für die Kopfzeile (dunkles Braun/Grau) */
+  --color-accent: #C9A84C;    /*markenfarbe (buttons, akzente, usw.) */
+  --color-header-bg: #1A1A1A; /*Farbe für kopf und fußzeile */
 
 
   /* 2. Schrift */
   --font-main: "Inter", system-ui, sans-serif;
 
-  /* 3. Feste Grundwerte */
+  /* 3.feste grundwerte */
   --radius: 12px;
   --max-width: 1100px;
 }
@@ -29,7 +29,9 @@ body {
   padding: 0;
 }
 
-
+.warnung {
+    color: red;
+}
 /*
 Kopfleiste
 */
@@ -40,15 +42,13 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 1.5rem 2rem;
-
-    /*nav leiste, später ersetzen wenn man nur hochscrollt mit js*/
     position: sticky;
     top: 0;
     z-index: 100;
 }
 
 section {
-    scroll-margin-top: 8rem; /* ungefähr die Höhe deines Headers */
+    scroll-margin-top: 8rem; /* ungefähr die Höhe des Headers */
 }
 
 
@@ -58,6 +58,7 @@ section {
     gap: 1rem;
     color: var(--color-accent);
     font-size: 1.5rem;
+    text-decoration: none;
 }
 
 .logo-img {
@@ -78,7 +79,7 @@ nav ul {
 
 nav a {
     text-decoration: none;
-    text-transform: uppercase; /*evtl. entfernen, wenn nicht gewünscht*/
+    text-transform: uppercase; /*evtl. entfernen?*/
     letter-spacing: 0.05rem;
     color: #ffffff;
     transition: color 0.3s ease;
@@ -89,7 +90,9 @@ nav a:hover {
 }
 
 
-/*Hero*/
+/*
+Hero
+*/
 
 #hero {
     background-image:
@@ -139,13 +142,17 @@ nav a:hover {
 }
 
 
-/* Wiederverwendbarer Inhalts-Container für alle Sektionen */
+/* Wiederverwendbare Container für alle Sektionen */
 .container {
     max-width: var(--max-width); /* oder 960px für noch mehr Rand */
     margin: 0 auto;
 }
 
-/* Wolle Sektion */
+
+/* 
+Wolle Sektion 
+*/
+
 #wolle {
     padding: 5rem 2rem;
 }
@@ -186,7 +193,9 @@ nav a:hover {
 }
 
 
-/* Galerie Sektion */
+/* 
+Galerie Sektion 
+*/
 #galerie {
     padding: 5rem 2rem;
     background-color: var(--color-surface);
@@ -256,7 +265,10 @@ nav a:hover {
 }
 
 
-/* Über mich Sektion */
+
+/* 
+Über mich Sektion 
+*/
 #ueber-mich {
     padding: 5rem 2rem;          /* oben/unten Luft + seitlicher Mindestabstand auf kleinen Screens */
     background-color: var(--color-bg);
@@ -267,6 +279,7 @@ nav a:hover {
 .ueber-mich-grid {
     display: grid;
     grid-template-columns: 1fr 2fr; /* 33% Bild | 66% Text */
+    
     align-items: center;
     gap: 3rem;
 }
@@ -288,8 +301,16 @@ nav a:hover {
     text-align: left;
 }
 
+.signature {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 32px;
+    color: #d4af37;
+}
 
-/* Kontakt Sektion */
+
+/* 
+Kontakt Sektion
+ */
 #kontakt {
     padding: 5rem 2rem;
     background-color: var(--color-bg);
@@ -369,7 +390,9 @@ nav a:hover {
 
 
 
-/* Footer */
+/* 
+Footer
+ */
 footer {
     background-color: var(--color-header-bg);
     color: #d6d2cd;
@@ -388,6 +411,12 @@ footer {
     color: var(--color-accent);
     font-size: 1.5rem;
     margin: 0 0 0.75rem;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.footer-logo:hover {
+    opacity: 0.8;
 }
 
 .footer-links h4 {
@@ -424,10 +453,13 @@ footer {
     color: #9e9891;
 }
 
+/* =========================================================/*
+
 
 /* =========================================================
-   TABLET & KLEINER LAPTOP (bis 1024px Breite)
-   ========================================================= */
+Responsive Design: Tablet und kleinere laptops (bis 1024px Breite)
+*/
+
 @media (max-width: 1024px) {
     /* Header etwas enger, damit Logo + 5 Links nicht aneinanderstoßen */
     header {
@@ -473,9 +505,10 @@ footer {
 
 
 
-/* =========================================================
-   TABLET HOCHKANT & HANDY QUER (bis 768px Breite)
-   ========================================================= */
+/* 
+Tablet hochformat und Handy (bis 768px Breite)
+ */
+
 @media (max-width: 768px) {
     /* kein Überlappen ohne Burger-Menü/JS. */
     header {
@@ -541,7 +574,7 @@ footer {
         transform: translateY(-7px) rotate(-45deg);
     }
 
-    /* Dein Desktop-Wert (8rem) wäre für den schmalen Handy-Header sonst zu groß */
+    /* desktop-Wert (8rem) wäre für den schmalen Handy-Header sonst zu groß */
     section {
         scroll-margin-top: 5rem;
     }
@@ -576,8 +609,8 @@ footer {
     /* Verhindert, dass das Bild bei ~700px riesig groß wird; zentriert es sauber */
     .image-container {
         width: 100%;
-        max-width: 380px;
-        margin: 0 auto;
+        max-width: 260px;
+        margin: 0;
     }
 
     /* Galerie: pro Wisch immer 1 volles Bild sichtbar */
@@ -609,11 +642,20 @@ footer {
     footer {
         padding: 3rem 1.25rem 1.5rem;
     }
+
+    .ueber-mich-text {
+        order: -1;
+        /* text-align: center; */
+    }
+
 }
 
-/* =========================================================
-   SMARTPHONE HOCHKANT (bis 480px Breite)
-   ========================================================= */
+
+
+/* 
+kleinere Handys (bis 480px Breite)
+ */
+
 @media (max-width: 480px) {
     
     header {
@@ -630,7 +672,7 @@ footer {
         height: 3rem;
     }
 
-    /* Auf ~360-430px wären 2 Karten pro Reihe zu schmal -> 1 Spalte */
+    /* Auf ca. 360-430px wären 2 Karten pro Reihe zu schmal = 1 Spalte */
     .wolle-grid {
         grid-template-columns: 1fr;
     }

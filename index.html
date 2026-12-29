@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LoopsByRey</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script> <!-- defer sorgt dafür, dass JS erst läuft, wenn das HTML fertig geladen ist-->
+    <script src="js/script.js" defer></script> <!-- defer sorgt dafür, dass js erst läuft, wenn  html fertig geladen ist-->
 </head>
 <body>
     <header>
-        <div class="logo">
-            <img class="logo-img" src="assets/logo.png" alt="LoopsByRey Logo">LoopsByRey
-        </div>
+        <a href="#hero" class="logo">
+            <img class="logo-img" src="assets/logo.png" alt="">LoopsByRey
+        </a>
+
 
         <button type="button" class="burger-btn" aria-label="Menü" aria-expanded="false" aria-controls="main-nav">
         <span></span>
@@ -85,7 +86,7 @@
                 </div>
             </article>
 
-            <!-- 2. Reihe -->
+            <!--2. Reihe -->
               <article class="product-card">
                 <div class="card-img">
                     <img src="assets/hero-platzhalter.jpg" alt="Alize Baby Wolle">
@@ -162,12 +163,14 @@
 <section id="ueber-mich">
         <div class="container ueber-mich-grid">
         <div class="image-container">
-            <img src="assets/hero-platzhalter.jpg" alt="Über mich Bild">
+            <img class ="selfie" src="assets/selfie_1.png" alt="Über mich Bild">
         </div>
 
         <div class="ueber-mich-text">
             <h2>Über mich</h2>
             <p>Ich bin Rey, eine leidenschaftliche ...</p>
+
+            <p class="signature">LoopsByRey</p>
         </div>
                 </div>
     </section>
@@ -181,6 +184,9 @@
         <div class="container">
             <h2>Kontakt & Anfrage</h2>
             <p class="section-intro">Du interessierst dich für eine bestimmte Wolle oder ein handgestricktes Stück? Schreib mir einfach unverbindlich!</p>
+
+            <p class="warnung">Diese Website befindet sich derzeit noch im Aufbau! Bitte beachte, dass die Informationen noch nicht vollständig sind. 
+                <br> Keine Kontaktaufnahme per E-Mail oder Telefon.</p>
 
             <div class="kontakt-grid">
                 <div class="kontakt-card">
@@ -244,7 +250,7 @@
     <footer>
         <div class="container footer-grid">
             <div class="footer-brand">
-                <p class="footer-logo">LoopsByRey</p>
+                <a href="#hero" class="footer-logo">LoopsByRey</a>
                 <p>Ausgewählte Wolle & liebevolle Strickprojekte.</p>
             </div>
 
@@ -252,9 +258,9 @@
                 <h4>Navigation</h4>
                 <ul>
                     <li><a href="#hero">Home</a></li>
-                    <li><a href="#ueber-mich">Über mich</a></li>
                     <li><a href="#wolle">Wolle</a></li>
                     <li><a href="#galerie">Galerie</a></li>
+                    <li><a href="#ueber-mich">Über mich</a></li>
                     <li><a href="#kontakt">Kontakt</a></li>
                 </ul>
             </div>
@@ -262,8 +268,8 @@
             <div class="footer-links">
                 <h4>Rechtliches</h4>
                 <ul>
-                    <li><a href="#">Impressum</a></li>
-                    <li><a href="#">Datenschutz</a></li>
+                    <li><a href="impressum.html">Impressum</a></li>
+                    <li><a href="datenschutz.html">Datenschutz</a></li>
                 </ul>
             </div>
         </div>
