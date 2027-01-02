@@ -308,6 +308,117 @@ Galerie Sektion
 }
 
 
+/*
+FAQ & Ablauf Sektion
+*/
+#faq {
+    padding: 5rem 2rem;
+    background-color: var(--color-surface);
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.faq-item {
+    background-color: var(--color-bg);
+    border-radius: var(--radius);
+    border: 1px solid rgba(42, 38, 35, 0.08);
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-item[open] {
+    border-color: var(--color-accent);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none; /* versteckt den Standard-Pfeil in Firefox/Chrome */
+    transition: color 0.25s ease;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none; /* versteckt den Standard-Pfeil in Safari */
+}
+
+.faq-item summary:hover {
+    color: var(--color-accent);
+}
+
+/* Eigenes goldenes + das sich beim Öffnen zum × dreht */
+.faq-item summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--color-accent);
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.faq-item[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq-content {
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-top: 1px solid rgba(42, 38, 35, 0.08);
+    line-height: 1.6;
+}
+
+.faq-content p {
+    margin: 0;
+}
+
+/* 4-Schritte-Ablauf im ersten Reiter */
+.ablauf-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.ablauf-step {
+    background-color: var(--color-surface);
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+.step-nr {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08rem;
+    color: var(--color-accent);
+    margin-bottom: 0.4rem;
+}
+
+.ablauf-step h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+}
+
+.ablauf-step p {
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+
+
+
 /* 
 Kontakt Sektion
  */
@@ -476,6 +587,11 @@ Responsive Design: Tablet und kleinere laptops (bis 1024px Breite)
         grid-template-columns: repeat(2, 1fr);
         gap: 1.5rem;
     }
+
+    .ablauf-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
 }
 
 /*Nav Leiste auf Handy*/
@@ -583,9 +699,19 @@ Tablet hochformat und Handy (bis 768px Breite)
     #wolle,
     #galerie,
     #ueber-mich,
+    #faq,
     #kontakt {
         padding: 3.5rem 1.25rem;
     }
+
+    .faq-item summary {
+    padding: 1.1rem 1.25rem;
+}
+
+    .faq-content {
+        padding: 1rem 1.25rem 1.25rem;
+    }
+
 
     /* Hero-Überschrift und Höhe kleiner, damit man sofort Text + Button sieht */
     #hero {
@@ -684,4 +810,9 @@ kleinere Handys (bis 480px Breite)
     .gold-btn {
         padding: 0.85rem 1.4rem;
     }
+
+    .ablauf-grid {
+    grid-template-columns: 1fr;
+}
+
 }
